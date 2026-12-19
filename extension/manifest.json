@@ -1,11 +1,11 @@
 {
   "manifest_version": 3,
   "name": "Pearson Keepalive",
-  "version": "0.2.0",
-  "description": "Keep a Q-interactive session active while a selected tab stays open.",
-  "permissions": ["alarms", "scripting"],
+  "version": "0.3.0",
+  "description": "Automatically check the dashboard while Q-interactive is open.",
+  "permissions": ["alarms", "scripting", "storage"],
   "background": {"scripts": ["dashboard.js", "background.js"]},
-  "action": {"default_title": "Start keepalive in this Q-interactive tab"},
+  "action": {"default_title": "Pause or resume Q-interactive keepalive"},
   "host_permissions": ["https://qiactive.com/*"],
   "browser_specific_settings": {
     "gecko": {
