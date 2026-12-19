@@ -1,0 +1,32 @@
+{
+	"name": "pearson-keepalive",
+	"private": true,
+	"scripts": {
+		"format": "oxfmt --write .",
+		"format:check": "oxfmt --check .",
+		"lint": "oxlint --type-aware --type-check --deny-warnings -c oxlint.config.mjs . && biome lint --files-ignore-unknown=true --no-errors-on-unmatched .",
+		"test": "node --test",
+		"verify": "npm run lint && npm run format:check && tsc --noEmit && knip && npm test && npx --yes web-ext@10.8.0 lint -s extension --warnings-as-errors"
+	},
+	"devDependencies": {
+		"@biomejs/biome": "2.6.10",
+		"@interfere/landmines": "0.4.0",
+		"@types/firefox-webext-browser": "143.0.1",
+		"@types/node": "26.6.12",
+		"knip": "6.57.0",
+		"oxfmt": "0.82.0",
+		"oxlint": "1.97.0",
+		"oxlint-tsgolint": "7.0.2009",
+		"typescript": "7.1.2"
+	},
+	"knip": {
+		"entry": [
+			"extension/*.js",
+			"sign.mjs"
+		],
+		"project": [
+			"extension/*.js",
+			"*.mjs"
+		]
+	}
+}

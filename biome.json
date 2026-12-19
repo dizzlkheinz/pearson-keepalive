@@ -1,0 +1,4 @@
+{
+	"extends": ["../../githooks/biome.jsonc"],
+	"files": { "includes": ["**", "!package-lock.json", "!web-ext-artifacts"] }
+}

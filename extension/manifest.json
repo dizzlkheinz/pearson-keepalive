@@ -1,17 +1,17 @@
 {
-  "manifest_version": 3,
-  "name": "Pearson Keepalive",
-  "version": "0.3.0",
-  "description": "Automatically check the dashboard while Q-interactive is open.",
-  "permissions": ["alarms", "scripting", "storage"],
-  "background": {"scripts": ["dashboard.js", "background.js"]},
-  "action": {"default_title": "Pause or resume Q-interactive keepalive"},
-  "host_permissions": ["https://qiactive.com/*"],
-  "browser_specific_settings": {
-    "gecko": {
-      "id": "pearson-keepalive@primerank.dev",
-      "strict_min_version": "142.0",
-      "data_collection_permissions": {"required": ["none"]}
-    }
-  }
+	"manifest_version": 3,
+	"name": "Pearson Keepalive",
+	"version": "0.3.0",
+	"description": "Automatically check the dashboard while Q-interactive is open.",
+	"permissions": ["alarms", "scripting", "storage"],
+	"background": { "scripts": ["dashboard.js", "background.js"] },
+	"action": { "default_title": "Pause or resume Q-interactive keepalive" },
+	"host_permissions": ["https://qiactive.com/*"],
+	"browser_specific_settings": {
+		"gecko": {
+			"id": "pearson-keepalive@primerank.dev",
+			"strict_min_version": "142.0",
+			"data_collection_permissions": { "required": ["none"] }
+		}
+	}
 }

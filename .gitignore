@@ -3,3 +3,4 @@ web-ext-artifacts/
 *.zip
 *.xpi
 /publish-local.ps1
+node_modules/

@@ -1,0 +1,13 @@
+{
+	"compilerOptions": {
+		"allowJs": true,
+		"checkJs": true,
+		"noEmit": true,
+		"target": "ES2023",
+		"module": "NodeNext",
+		"moduleDetection": "legacy",
+		"skipLibCheck": true,
+		"types": ["firefox-webext-browser", "node"]
+	},
+	"include": ["extension/*.js", "sign.mjs"]
+}
