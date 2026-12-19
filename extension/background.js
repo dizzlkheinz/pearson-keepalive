@@ -1,40 +1,56 @@
-const api = globalThis.browser ?? chrome;
-
 async function display(tabId, text, title) {
   await Promise.all([
-    api.action.setBadgeText({tabId, text}),
-    api.action.setTitle({tabId, title})
+    browser.action.setBadgeText({tabId, text}),
+    browser.action.setTitle({tabId, title})
   ]);
 }
 
-async function tick(tabId, alarm) {
+async function tick(tabId, name) {
   let result;
   try {
-    result = await api.tabs.sendMessage(tabId, "check-dashboard");
+    const tab = await browser.tabs.get(tabId);
+    if (tab.status === "loading") {
+      result = "retry";
+    } else if (tab.url && !tab.url.startsWith("https://qiactive.com/choose-share/")) {
+      result = "away";
+    } else if (!tab.url) {
+      result = "access";
+    } else {
+      const [frame] = await browser.scripting.executeScript({
+        target: {tabId}, func: checkDashboard
+      });
+      result = frame?.result;
+    }
   } catch {
-    result = "missing";
+    // The document may have changed during navigation. Keep the alarm.
+    result = "retry";
   }
-  if (!(await api.alarms.get(alarm))) return;
+  if (!(await browser.alarms.get(name))) return;
+  const time = new Date().toLocaleTimeString();
   if (result === "ok") {
-    await display(tabId, "ON", "Dashboard responded. Click to stop keepalive.");
-  } else if (result === "retry") {
-    await display(tabId, "!", "Dashboard unavailable. Retrying in 4 minutes. Click to stop.");
+    await display(tabId, "ON", "Dashboard responded at " + time + ". Click to stop.");
+  } else if (result === "login" || result === "redirect") {
+    await browser.alarms.clear(name);
+    const reason = result === "login" ? "Sign-in required" : "Dashboard redirected";
+    await display(tabId, "AUTH", reason + " at " + time + ". Check sign-in and click to restart.");
+  } else if (result === "away" || result === "access") {
+    await browser.alarms.clear(name);
+    await display(tabId, "SITE", "Open Q-interactive, allow qiactive.com in extension permissions and click to start.");
   } else {
-    await api.alarms.clear(alarm);
-    await display(tabId, "OFF", "Open a signed-in Q-interactive page and click to start.");
+    await display(tabId, "!", "Check failed at " + time + ". Retrying in one minute. Click to stop.");
   }
 }
 
-api.action.onClicked.addListener(async ({id}) => {
+browser.action.onClicked.addListener(async ({id}) => {
   const name = String(id);
-  if (await api.alarms.clear(name)) {
-    await display(id, "OFF", "Click to start keepalive.");
+  if (await browser.alarms.clear(name)) {
+    await display(id, "OFF", "Stopped manually. Click to start keepalive.");
     return;
   }
-  await api.alarms.create(name, {periodInMinutes: 4});
+  await browser.alarms.create(name, {periodInMinutes: 1});
   await tick(id, name);
 });
 
-api.alarms.onAlarm.addListener(({name}) => tick(Number(name), name));
-api.tabs.onRemoved.addListener(id => api.alarms.clear(String(id)));
-api.runtime.onStartup.addListener(() => api.alarms.clearAll());
+browser.alarms.onAlarm.addListener(({name}) => tick(Number(name), name));
+browser.tabs.onRemoved.addListener(id => browser.alarms.clear(String(id)));
+browser.runtime.onStartup.addListener(() => browser.alarms.clearAll());
