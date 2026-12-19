@@ -6,7 +6,7 @@
 		"format:check": "oxfmt --check .",
 		"lint": "oxlint --type-aware --type-check --deny-warnings -c oxlint.config.mjs . && biome lint --files-ignore-unknown=true --no-errors-on-unmatched .",
 		"test": "node --test",
-		"verify": "npm run lint && npm run format:check && tsc --noEmit && knip && npm test && npx --yes web-ext@10.8.0 lint -s extension --warnings-as-errors"
+		"verify": "npm run lint && npm run format:check && tsc --noEmit && knip && npm test && web-ext lint -s extension --warnings-as-errors"
 	},
 	"devDependencies": {
 		"@biomejs/biome": "2.6.10",
@@ -17,7 +17,8 @@
 		"oxfmt": "0.82.0",
 		"oxlint": "1.97.0",
 		"oxlint-tsgolint": "7.0.2009",
-		"typescript": "7.1.2"
+		"typescript": "7.1.2",
+		"web-ext": "10.8.0"
 	},
 	"knip": {
 		"entry": [

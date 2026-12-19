@@ -12,11 +12,12 @@ const secret = process.env.AMO_JWT_SECRET ?? keys.AMO_JWT_SECRET;
 if (issuer === undefined || issuer === "" || secret === undefined || secret === "") {
 	throw new Error("Missing AMO_JWT_ISSUER or AMO_JWT_SECRET");
 }
+const cli = fileURLToPath(new URL("bin/web-ext.js", import.meta.resolve("web-ext")));
 const result = spawnSync(
-	"npx",
-	["--yes", "web-ext@10.8.0", "sign", "--source-dir", "extension", "--channel", "unlisted"],
+	process.execPath,
+	[cli, "sign", "--source-dir", "extension", "--channel", "unlisted"],
 	{
-		shell: process.platform === "win32",
+		shell: false,
 		stdio: "inherit",
 		env: { ...process.env, WEB_EXT_API_KEY: issuer, WEB_EXT_API_SECRET: secret },
 	},

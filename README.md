@@ -34,4 +34,4 @@ Run `npm run format` to apply Oxfmt or `npm run verify` to run Oxlint, Biome, fo
 
 Run `npm test` and `npx web-ext@10.8.0 lint -s extension`. Package only the contents of extension/.
 
-For permanent installation, node sign.mjs submits extension/ to Mozilla for unlisted signing. Install the resulting XPI from web-ext-artifacts via about:addons. Use Node 22.9+ and npm. Credentials come from AMO_JWT_ISSUER and AMO_JWT_SECRET in the environment or the first existing file among ../.env and ../../review-rank/.env. Pass a file path to override the default. Keep credentials outside extension/. Increment the manifest version before signing a new release.
+After `npm ci`, `node sign.mjs` submits extension/ to Mozilla for unlisted signing. Install the resulting XPI from web-ext-artifacts via about:addons. Use Node 22.9+ and npm. Credentials come from AMO_JWT_ISSUER and AMO_JWT_SECRET in the environment or the first existing file among ../.env and ../../review-rank/.env. Pass a file path to override the default. Keep credentials outside extension/. Increment the manifest version before signing a new release.
