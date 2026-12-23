@@ -30,8 +30,6 @@ git config --local core.hooksPath "$(cd ../../githooks && (pwd -W 2>/dev/null ||
 
 Run `npm run format` to apply Oxfmt or `npm run verify` to run Oxlint, Biome, formatting checks, TypeScript, Knip, tests and Firefox validation. The shared pre-commit hook can fix staged files. The pre-push hook runs the shared audits and `npm run verify`.
 
-## Build and sign
+## Release
 
-Run `npm test` and `npx web-ext@10.8.0 lint -s extension`. Package only the contents of extension/.
-
-After `npm ci`, `node sign.mjs` submits extension/ to Mozilla for unlisted signing. Install the resulting XPI from web-ext-artifacts via about:addons. Use Node 22.9+ and npm. Credentials come from AMO_JWT_ISSUER and AMO_JWT_SECRET in the environment or the first existing file among ../.env and ../../review-rank/.env. Pass a file path to override the default. Keep credentials outside extension/. Increment the manifest version before signing a new release.
+See [AGENTS.md](AGENTS.md#release) for signing and installing a new version.

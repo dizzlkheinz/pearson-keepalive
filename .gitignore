@@ -4,3 +4,4 @@ web-ext-artifacts/
 *.xpi
 /publish-local.ps1
 node_modules/
+.amo-upload-uuid
