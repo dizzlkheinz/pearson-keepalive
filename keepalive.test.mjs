@@ -84,17 +84,40 @@ function setup() {
 	state.install = () => browser.runtime.onInstalled.fire();
 	state.startup = () => browser.runtime.onStartup.fire();
 	state.click = () => browser.action.onClicked.fire({ id: 7 });
-	state.tick = () => browser.alarms.onAlarm.fire({ name: "7" });
+	// Firefox removes a one-time alarm when it fires.
+	state.tick = () => {
+		active.delete("7");
+		return browser.alarms.onAlarm.fire({ name: "7" });
+	};
 	state.close = () => browser.tabs.onRemoved.fire(7);
 	return state;
 }
+
+function assertRegularDelay(s) {
+	const { delayInMinutes } = s.active.get("7");
+	assert.ok(delayInMinutes >= 15 && delayInMinutes <= 25, `delay was ${delayInMinutes}`);
+	return delayInMinutes;
+}
+
+test("each check schedules the next one at a new random delay", async () => {
+	const s = setup();
+	await s.install();
+	const delays = new Set([assertRegularDelay(s)]);
+	for (let i = 0; i < 20; i++) {
+		// oxlint-disable-next-line no-await-in-loop -- alarms fire one after another.
+		await s.tick();
+		delays.add(assertRegularDelay(s));
+	}
+	assert.equal(s.calls, 21);
+	assert.ok(delays.size > 1);
+});
 
 test("already open tab, authenticated request, manual stop and cleanup", async () => {
 	const s = setup();
 	await s.install();
 	assert.equal(s.badge, "ON");
 	assert.equal(s.target, 7);
-	assert.equal(s.active.get("7").periodInMinutes, 1);
+	assertRegularDelay(s);
 	assert.equal(s.request.url, s.url);
 	assert.equal(s.request.options.redirect, "manual");
 	assert.equal(s.request.options.credentials, "same-origin");
@@ -116,6 +139,7 @@ test("loading, interrupted injection and HTTP errors recover on the next alarm",
 	s.status = "loading";
 	await s.install();
 	assert.equal(s.badge, "!");
+	assert.equal(s.active.get("7").delayInMinutes, 1);
 	s.status = "complete";
 	s.navigating = true;
 	await s.tick();
@@ -128,6 +152,7 @@ test("loading, interrupted injection and HTTP errors recover on the next alarm",
 	await s.tick();
 	assert.equal(s.badge, "ON");
 	assert.equal(s.calls, 2);
+	assertRegularDelay(s);
 });
 
 test("login redirects and access denials stop with AUTH", async () => {

@@ -4,7 +4,7 @@ Firefox 142+. Open about:debugging#/runtime/this-firefox, choose Load Temporary 
 
 Sign in to Q-interactive. Checks start automatically on app pages, including tabs already open at installation. Click Pearson Keepalive to pause all tabs or click again to resume. The extension stores only the pause preference locally. It persists across navigation and browser restarts. Use only on a supervised device and sign out before leaving.
 
-Firefox grants scripting access for https://qiactive.com/*. The extension runs a dashboard request only in each open Q-interactive tab under /choose-share/, immediately and every minute. It discards the response body. Hover over the toolbar icon for the last check time or instructions.
+Firefox grants scripting access for https://qiactive.com/*. The extension runs a dashboard request only in each open Q-interactive tab under /choose-share/, immediately and then at a random interval of 15 to 25 minutes. A failed check is retried after one minute. It discards the response body. Hover over the toolbar icon for the last check time or instructions.
 
 | Badge | Meaning                                                                                 |
 | ----- | --------------------------------------------------------------------------------------- |
@@ -16,7 +16,7 @@ Firefox grants scripting access for https://qiactive.com/*. The extension runs a
 
 Sleep can delay checks. Closing a tab ends its checks. Restored tabs start automatically unless paused.
 
-To test, wait beyond the usual idle interval without editing records, then open a page that normally requires sign-in. Pearson may enforce a fixed lifetime or ignore dashboard requests.
+To test, wait beyond the usual idle interval without editing records, then open a page that normally requires sign-in. Pearson may enforce a fixed lifetime or ignore dashboard requests. If the idle limit is shorter than 25 minutes, the session can expire between checks.
 
 ## Development
 

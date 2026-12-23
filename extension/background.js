@@ -10,11 +10,26 @@ async function display(tabId, text, title) {
 	]);
 }
 
+const minIntervalMinutes = 15;
+const maxIntervalMinutes = 25;
+const retryMinutes = 1;
+
+/** @param {string} name - Alarm name derived from the tab ID. */
+async function scheduleNext(name) {
+	const spread = maxIntervalMinutes - minIntervalMinutes;
+	await browser.alarms.create(name, {
+		delayInMinutes: minIntervalMinutes + Math.random() * spread,
+	});
+}
+
 /**
  * @param {number} tabId - Firefox tab ID.
  * @param {string} name - Alarm name derived from the tab ID.
  */
 async function tick(tabId, name) {
+	// Alarms fire once, so schedule the next check first. Pausing or closing the
+	// tab during this check then clears it.
+	await scheduleNext(name);
 	let result;
 	try {
 		const tab = await browser.tabs.get(tabId);
@@ -53,6 +68,7 @@ async function tick(tabId, name) {
 			"Open Q-interactive, allow qiactive.com in extension permissions and reload.",
 		);
 	} else {
+		await browser.alarms.create(name, { delayInMinutes: retryMinutes });
 		await display(
 			tabId,
 			"!",
@@ -91,7 +107,6 @@ async function syncTab({ id, url }) {
 	if (await browser.alarms.get(name)) {
 		return;
 	}
-	await browser.alarms.create(name, { periodInMinutes: 1 });
 	await tick(id, name);
 }
 
