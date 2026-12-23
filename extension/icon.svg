@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+	<title>Clock with a circular arrow</title>
+	<circle cx="16" cy="16" r="15" fill="#0f766e" />
+	<g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.75">
+		<path d="M23.8 11.5A9 9 0 1 0 25 16" />
+		<path d="M24.6 6.6v5.2h-5.2" />
+		<path d="M16 11.5V16l3 2.2" />
+	</g>
+</svg>

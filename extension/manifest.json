@@ -1,11 +1,15 @@
 {
 	"manifest_version": 3,
 	"name": "Pearson Keepalive",
-	"version": "0.4.0",
+	"version": "0.4.1",
 	"description": "Automatically check the dashboard while Q-interactive is open.",
+	"icons": { "48": "icon.svg", "96": "icon.svg" },
 	"permissions": ["alarms", "scripting", "storage"],
 	"background": { "scripts": ["dashboard.js", "background.js"] },
-	"action": { "default_title": "Pause or resume Q-interactive keepalive" },
+	"action": {
+		"default_icon": "icon.svg",
+		"default_title": "Pause or resume Q-interactive keepalive"
+	},
 	"host_permissions": ["https://qiactive.com/*"],
 	"browser_specific_settings": {
 		"gecko": {
